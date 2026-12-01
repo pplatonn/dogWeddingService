@@ -2,6 +2,7 @@ import React from "react";
 
 type InputProps = {
     isDisabled?: boolean;
+    id: string;
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
     variant: 'primary' | 'secondary';
     size: 'small' | 'medium';
