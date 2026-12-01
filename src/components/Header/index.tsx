@@ -1,6 +1,12 @@
 import React from "react";
 
 type HeaderProps = {
-    size: 'small' | 'medium';
     children: React.ReactNode;
+}
+
+
+export function Header(children: HeaderProps) {
+    return(
+        <header>{children}</header>
+    )
 }

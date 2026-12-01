@@ -1,6 +1,11 @@
 import React from "react";
 
 type FooterProps = {
-    size: 'small' | 'medium';
     children: React.ReactNode;
+}
+
+export function Footer(children: FooterProps) {
+    return(
+        <footer>{children}</footer>
+    )
 }

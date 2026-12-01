@@ -1,7 +1,7 @@
 import React from "react";
 
-type weddingFormValues = {
+export type weddingFormValues = {
     firstDogName: string;
     secondDogName: string;
-    weddingDate: Date;
+    weddingDate: string;
 };

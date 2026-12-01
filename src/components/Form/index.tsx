@@ -5,3 +5,14 @@ type FormProps = {
     children: React.ReactNode;
     onSubmit: (data: FormData) => void;
 }
+
+export function Form(size, onSubmit, children: FormProps) {
+    return(
+        <form
+        size={size}
+        onSubmit={onSubmit}
+        >
+            {children}
+        </form>
+    )
+}
