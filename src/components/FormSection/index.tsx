@@ -2,10 +2,10 @@ import React from "react";
 import { Form } from "../Form";
 import { Input } from "../Input";
 import { Button } from "../Button";
-import { Resolver, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { weddingFormValues } from "../../types/formTypes";
 import { ErrorSection } from "../ErrorSection";
-import { formSchema } from "./formSchema";
+import { useFormSchema } from "./formSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
 
 export function FormSection() {
@@ -20,7 +20,7 @@ export function FormSection() {
     handleSubmit,
     formState: { errors },
   } = useForm<weddingFormValues>({
-    resolver: yupResolver(formSchema) as Resolver<weddingFormValues>,
+    resolver: yupResolver(useFormSchema()),
   });
 
   return (
