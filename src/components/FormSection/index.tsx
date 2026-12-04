@@ -1,17 +1,22 @@
-import React from "react";
+import React, { useCallback } from "react";
 import { Form } from "../Form";
 import { Input } from "../Input";
 import { Button } from "../Button";
-import { useForm } from "react-hook-form";
+import { SubmitHandler, useForm } from "react-hook-form";
 import { weddingFormValues } from "../../types/formTypes";
 import { ErrorSection } from "../ErrorSection";
 import { useFormSchema } from "./formSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { Size } from "../../sizes/size";
 
 export function FormSection() {
-  const handleFormSubmit = (data) => {
-    console.log(data);
-  };
+  const handleFormSubmit: SubmitHandler<weddingFormValues> = useCallback(
+    (data) => {
+      console.log(data);
+      // loginFetchFn() ...
+      // }, [loginFetchFn, weddingFormValues]);
+    },
+  );
 
   const canUpdate = true;
 
@@ -21,6 +26,7 @@ export function FormSection() {
     formState: { errors },
   } = useForm<weddingFormValues>({
     resolver: yupResolver(useFormSchema()),
+    mode: "onSubmit",
   });
 
   return (
@@ -46,7 +52,7 @@ export function FormSection() {
         isDisabled={!canUpdate}
       />
       <ErrorSection children={errors.weddingDate.message} />
-      <Button type="submit" onClick={handleSubmit}>
+      <Button type="submit" size={Size.MEDIUM}>
         Отправить
       </Button>
     </Form>
