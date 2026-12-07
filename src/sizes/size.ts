@@ -1,4 +1,4 @@
 export const Size = {
-  SMALL: "SMALL",
-  MEDIUM: "MEDIUM",
-};
+  SMALL: "small",
+  MEDIUM: "medium",
+} as const;

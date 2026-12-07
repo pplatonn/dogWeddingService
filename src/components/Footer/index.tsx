@@ -1,11 +1,9 @@
 import React from "react";
 
 type FooterProps = {
-    children: React.ReactNode;
-}
+  children: React.ReactNode;
+};
 
-export function Footer(children: FooterProps) {
-    return(
-        <footer>{children}</footer>
-    )
+export function Footer({ children }: FooterProps) {
+  return <footer>{children}</footer>;
 }

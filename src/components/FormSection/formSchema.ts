@@ -3,7 +3,7 @@ import * as yup from "yup";
 import { object, ObjectSchema } from "yup";
 
 export const useFormSchema = (): ObjectSchema<any> => {
-  const formSchema: any = React.useMemo(() =>
+  const formSchema = React.useMemo(() =>
     object({
       firstDogName: yup.string().required(),
       secondDogName: yup.string().required(),

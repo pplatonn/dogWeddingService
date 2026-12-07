@@ -6,11 +6,11 @@ type FormProps = {
   onSubmit: (data: FormData) => void;
 };
 
-export const Form = React.memo(function Form(
+export const Form = React.memo(function Form({
   size,
   onSubmit,
-  children: FormProps,
-) {
+  children,
+}: FormProps) {
   return (
     <form size={size} onSubmit={onSubmit}>
       {children}

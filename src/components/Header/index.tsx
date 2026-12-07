@@ -1,12 +1,9 @@
 import React from "react";
 
 type HeaderProps = {
-    children: React.ReactNode;
-}
+  children: React.ReactNode;
+};
 
-
-export function Header(children: HeaderProps) {
-    return(
-        <header>{children}</header>
-    )
+export function Header({ children }: HeaderProps) {
+  return <header>{children}</header>;
 }

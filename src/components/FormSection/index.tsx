@@ -37,22 +37,33 @@ export function FormSection() {
         {...register("firstDogName")}
         isDisabled={!canUpdate}
       />
-      <ErrorSection children={errors.firstDogName.message} />
+      {errors.firstDogName && (
+        <ErrorSection>{errors.firstDogName.message}</ErrorSection>
+      )}
       <Input
         id="secondDogName"
         name="secondDogName"
         {...register("secondDogName")}
         isDisabled={!canUpdate}
       />
-      <ErrorSection children={errors.secondDogName.message} />
+      {errors.secondDogName && (
+        <ErrorSection>{errors.secondDogName.message}</ErrorSection>
+      )}
       <Input
         id="weddingDate"
         name="weddingDate"
         {...register("weddingDate")}
         isDisabled={!canUpdate}
       />
-      <ErrorSection children={errors.weddingDate.message} />
-      <Button type="submit" size={Size.MEDIUM}>
+      {errors.weddingDate && (
+        <ErrorSection>{errors.weddingDate.message}</ErrorSection>
+      )}
+      <Button
+        type="submit"
+        size={Size.MEDIUM}
+        isDisabled={!canUpdate}
+        variant="primary"
+      >
         Отправить
       </Button>
     </Form>
