@@ -16,6 +16,7 @@ export function FormSection() {
       // loginFetchFn() ...
       // }, [loginFetchFn, weddingFormValues]);
     },
+    [],
   );
 
   const canUpdate = true;
@@ -33,7 +34,7 @@ export function FormSection() {
     <Form onSubmit={handleSubmit(handleFormSubmit)}>
       <Input
         id="firstDogName"
-        name="firstDogName"
+        type="text"
         {...register("firstDogName")}
         isDisabled={!canUpdate}
       />
@@ -42,7 +43,7 @@ export function FormSection() {
       )}
       <Input
         id="secondDogName"
-        name="secondDogName"
+        type="text"
         {...register("secondDogName")}
         isDisabled={!canUpdate}
       />
@@ -51,7 +52,7 @@ export function FormSection() {
       )}
       <Input
         id="weddingDate"
-        name="weddingDate"
+        type="date"
         {...register("weddingDate")}
         isDisabled={!canUpdate}
       />

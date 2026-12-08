@@ -5,5 +5,6 @@ type ErrorSectionProps = {
 };
 
 export function ErrorSection({ children }: ErrorSectionProps) {
+  if (!children) return null;
   return <p>{children}</p>;
 }

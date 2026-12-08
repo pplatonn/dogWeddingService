@@ -9,7 +9,7 @@ type ButtonProps = {
   onClick?: () => void;
   variant: "primary" | "secondary";
   size: "small" | "medium";
-  type: string;
+  type: "submit" | "button" | "reset" | undefined;
   children?: React.ReactNode;
 };
 
@@ -23,8 +23,8 @@ export function Button({
   children,
 }: ButtonProps) {
   return (
-    <Button
-      isDisabled={isDisabled}
+    <button
+      disabled={isDisabled}
       onClick={onClick}
       className={clsx(
         css.button,
@@ -32,11 +32,9 @@ export function Button({
         css[`button--${size}`],
         className,
       )}
-      variant={variant}
-      size={size}
       type={type}
     >
       {children}
-    </Button>
+    </button>
   );
 }
