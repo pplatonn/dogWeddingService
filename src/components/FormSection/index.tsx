@@ -30,6 +30,10 @@ export function FormSection() {
     mode: "onSubmit",
   });
 
+  function handleButtonOnClick() {
+    console.log("clicked");
+  }
+
   return (
     <Form onSubmit={handleSubmit(handleFormSubmit)}>
       <Input
@@ -60,6 +64,7 @@ export function FormSection() {
         <ErrorSection>{errors.weddingDate.message}</ErrorSection>
       )}
       <Button
+        onClick={handleButtonOnClick}
         type="submit"
         size={Size.MEDIUM}
         isDisabled={!canUpdate}

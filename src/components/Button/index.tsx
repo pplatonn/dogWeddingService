@@ -8,8 +8,8 @@ type ButtonProps = {
   className?: string;
   onClick?: () => void;
   variant: "primary" | "secondary";
-  size: "small" | "medium";
-  type: "submit" | "button" | "reset" | undefined;
+  size: "small" | "medium" | "xsmall";
+  type: "submit" | "button" | "reset";
   children?: React.ReactNode;
 };
 
